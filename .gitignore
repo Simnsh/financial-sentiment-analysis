@@ -20,3 +20,10 @@ __pycache__/
 /models/
 /checkpoints/
 .cache/
+
+# Python package metadata and generated experiment outputs
+*.egg-info/
+build/
+dist/
+/outputs/runs/
+/outputs/figures/

@@ -1,0 +1,4 @@
+# Initial defaults; record any change alongside the affected experiment.
+random_seed = 42
+labels = ["negative", "neutral", "positive"]
+primary_metric = "macro_f1"

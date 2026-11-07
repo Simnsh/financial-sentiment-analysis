@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "financial-sentiment-analysis"
+version = "0.1.0"
+description = "CS150 comparison of financial sentiment classification approaches"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "matplotlib",
+    "seaborn",
+    "jupyterlab",
+    "ipykernel",
+    "nbclient",
+    "nbformat",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

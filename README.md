@@ -24,6 +24,41 @@ The primary metric will be macro-F1, supplemented by accuracy, per-class precisi
 
 ## Current status
 
-The experimental question and initial Methods notes are documented. Dataset auditing, environment setup, and model implementation are pending.
+The experimental question, initial Methods notes, Python environment, and environment-check notebook are in place. Dataset auditing and model implementation are pending.
 
 See [Methods notes](METHODS.md) for the planned experimental procedure and decisions to resolve.
+
+## Set up and run
+
+The project uses Python 3.12 and [uv](https://docs.astral.sh/uv/) to manage an
+isolated `.venv`. `pyproject.toml` declares dependencies and `uv.lock` records
+exact package versions. Run these commands from the Application folder:
+
+```bash
+uv sync --locked
+uv run python -m ipykernel install --sys-prefix --name cs150-financial-sentiment --display-name "Python (CS150 Financial Sentiment)"
+uv run jupyter lab
+```
+
+In JupyterLab, open `notebooks/00_environment_check.ipynb`, select
+**Python (CS150 Financial Sentiment)**, and run all cells.
+
+For VS Code, open the Application folder, use the Python and Jupyter extensions,
+and select `.venv/bin/python` as the notebook interpreter. Running `uv run`
+uses the environment without needing to activate it manually.
+
+### Project organization
+
+| Location | Purpose |
+| --- | --- |
+| `notebooks/` | Explanations, exploration, and interactive results |
+| `src/financial_sentiment/` | Reusable preparation, training, and evaluation code |
+| `configs/experiment.toml` | Initial seed, label order, and metric defaults |
+| `data/raw/` and `data/processed/` | Original and prepared data, ignored by Git |
+| `outputs/runs/` and `outputs/figures/` | Generated results, ignored by Git |
+| `docs/EXPERIMENT_LOG.md` | Decisions and experiment history |
+
+The environment currently includes NumPy, pandas, scikit-learn, Matplotlib,
+seaborn, JupyterLab, and notebook execution tools. FinBERT dependencies will be
+selected when implementing that approach. The project package is installed in
+editable mode, so reusable code can be imported from notebooks without path hacks.
